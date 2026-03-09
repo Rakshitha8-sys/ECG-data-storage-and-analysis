@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 { color: #2c3e50; }
+        form { margin-bottom: 20px; }
+        input[type="text"] { padding: 5px; width: 200px; }
+        button { padding: 5px 10px; }
+        img { border: 1px solid #ccc; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Doctor Dashboard</h1>
+
+    <form method="POST" action="/view_ecg">
+        <label for="patient_id">Enter Patient ID:</label>
+        <input type="text" name="patient_id" id="patient_id" placeholder="Patient ID" required>
+        <button type="submit">View ECG</button>
+    </form>
+
+    {% if graph %}
+        <h3>ECG Graph:</h3>
+        <img src="{{ url_for('uploaded_file', filename=graph) }}" alt="ECG Graph" style="max-width:100%; height:auto;">
+    {% endif %}
+</body>
+</html>
